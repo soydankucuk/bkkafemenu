@@ -15,7 +15,6 @@ import {
   CupSoda,
   Flame,
   Leaf,
-  MapPin,
   Sparkles,
   Utensils,
   type LucideIcon,
@@ -39,18 +38,13 @@ const POWERED_BY = "Studio";
 const SOCIAL_LINKS = [
   {
     label: "Instagram",
-    href: "https://instagram.com",
+    href: "https://www.instagram.com/bkcafe_/",
     icon: InstagramIcon,
   },
   {
     label: "Facebook",
-    href: "https://facebook.com",
+    href: "https://www.facebook.com/p/BK-cafe-restoran-100064220137031/",
     icon: FacebookIcon,
-  },
-  {
-    label: "Haritada aç",
-    href: "https://maps.google.com/?q=BK+Cafe+Restaurant",
-    icon: MapPin,
   },
 ];
 
@@ -390,12 +384,7 @@ function InstagramIcon({
   );
 }
 
-function FacebookIcon({
-  className,
-}: {
-  className?: string;
-  strokeWidth?: number;
-}) {
+function FacebookIcon({ className }: { className?: string; strokeWidth?: number }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden>
       <path
@@ -405,3 +394,4 @@ function FacebookIcon({
     </svg>
   );
 }
+
