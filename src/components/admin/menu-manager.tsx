@@ -1,11 +1,13 @@
 "use client";
 
+import { MenuImage } from "@/components/menu-image";
 import {
   CATEGORY_OPTIONS,
   formatCalories,
   formatPrice,
   type MenuItemRecord,
 } from "@/lib/menu";
+import { prepareMenuImage } from "@/lib/prepare-menu-image";
 import { createClient } from "@/lib/supabase/client";
 import {
   ImagePlus,
@@ -15,7 +17,6 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import Image from "next/image";
 import { type FormEvent, type ReactNode, useMemo, useState } from "react";
 
 const BUCKET = "menu-images";
@@ -94,19 +95,17 @@ export function MenuManager({
   }
 
   async function uploadImage(file: File) {
-    if (!file.type.startsWith("image/")) {
-      throw new Error("Yalnızca görsel dosyası yükleyebilirsiniz.");
-    }
     if (file.size > MAX_IMAGE_BYTES) {
       throw new Error("Görsel 5 MB'dan küçük olmalı.");
     }
 
+    const prepared = await prepareMenuImage(file);
     const supabase = createClient();
-    const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
+    const extension = prepared.type === "image/webp" ? "webp" : "jpg";
     const path = `${crypto.randomUUID()}.${extension}`;
     const { error: uploadError } = await supabase.storage
       .from(BUCKET)
-      .upload(path, file, { contentType: file.type, upsert: false });
+      .upload(path, prepared, { contentType: prepared.type, upsert: false });
 
     if (uploadError) throw new Error(uploadError.message);
 
@@ -296,12 +295,10 @@ export function MenuManager({
                       <div className="flex items-center gap-3">
                         <div className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-[#E8E0D2]">
                           {item.image_url ? (
-                            <Image
+                            <MenuImage
                               src={item.image_url}
                               alt=""
-                              fill
-                              sizes="56px"
-                              className="object-cover"
+                              className="absolute inset-0 size-full object-cover"
                             />
                           ) : null}
                         </div>
@@ -443,8 +440,7 @@ export function MenuManager({
                 </label>
                 {preview || draft.image_url ? (
                   <div className="relative mt-2 h-36 overflow-hidden rounded-xl bg-[#E8E0D2]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <MenuImage
                       src={preview || draft.image_url}
                       alt=""
                       className="h-full w-full object-cover"

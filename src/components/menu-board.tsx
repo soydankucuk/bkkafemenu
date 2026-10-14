@@ -1,6 +1,7 @@
 "use client";
 
 import { CafeLogo } from "@/components/cafe-logo";
+import { MenuImage } from "@/components/menu-image";
 import {
   formatCalories,
   formatPrice,
@@ -19,7 +20,6 @@ import {
   Utensils,
   type LucideIcon,
 } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
@@ -324,13 +324,11 @@ function MenuCard({
       <div className="flex gap-4 rounded-2xl bg-white p-3 shadow-[0_18px_44px_-22px_rgba(72,46,18,0.38),0_2px_8px_-4px_rgba(72,46,18,0.08)] ring-1 ring-[#1C1916]/[0.06] transition-transform duration-300 ease-out group-hover:-translate-y-0.5 md:gap-5 md:p-4">
         <div className="relative size-28 shrink-0 overflow-hidden rounded-xl bg-[#E8E0D2] md:size-36">
           {item.image ? (
-            <Image
+            <MenuImage
               src={item.image}
               alt={item.name}
-              fill
-              sizes="(min-width: 768px) 144px, 112px"
               priority={priority}
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
           ) : null}
         </div>
